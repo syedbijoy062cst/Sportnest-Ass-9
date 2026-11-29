@@ -1,19 +1,16 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { Link, Route, Routes } from 'react-router-dom'
 import {
   FiActivity,
   FiArrowRight,
   FiArrowUpRight,
   FiCheck,
   FiClock,
-  FiFacebook,
-  FiInstagram,
   FiMapPin,
-  FiMenu,
   FiTarget,
   FiUsers,
-  FiX,
 } from 'react-icons/fi'
+import SharedLayout from './components/SharedLayout.jsx'
 import './App.css'
 
 const sports = [
@@ -46,89 +43,8 @@ const benefits = [
   },
 ]
 
-function Brand({ light = false }) {
-  return (
-    <a className={`brand${light ? ' brand-light' : ''}`} href="#home" aria-label="SportNest home">
-      <span className="brand-mark" aria-hidden="true">
-        <FiActivity />
-      </span>
-      <span>
-        Sport<span>Nest</span>
-      </span>
-    </a>
-  )
-}
-
-function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  const closeMenu = () => setMenuOpen(false)
-
-  return (
-    <header className="site-header">
-      <div className="header-inner page-width">
-        <Brand />
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <FiX /> : <FiMenu />}
-        </button>
-        <nav className={`main-nav${menuOpen ? ' nav-open' : ''}`} aria-label="Main navigation">
-          <a href="#sports" onClick={closeMenu}>Explore sports</a>
-          <a href="#how-it-works" onClick={closeMenu}>How it works</a>
-          <a href="#about" onClick={closeMenu}>Our approach</a>
-          <a className="nav-cta" href="#sports" onClick={closeMenu}>
-            Find a facility <FiArrowUpRight aria-hidden="true" />
-          </a>
-        </nav>
-      </div>
-    </header>
-  )
-}
-
-function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="footer-main page-width">
-        <div className="footer-brand">
-          <Brand light />
-          <p>Make room for the game you love.</p>
-        </div>
-        <div className="footer-links">
-          <span className="footer-label">Get in touch</span>
-          <a href="mailto:hello@sportnest.example">hello@sportnest.example</a>
-        </div>
-        <div className="footer-links">
-          <span className="footer-label">Follow along</span>
-          <div className="social-links">
-            <a href="https://www.instagram.com/" aria-label="Instagram">
-              <FiInstagram />
-            </a>
-            <a href="https://www.facebook.com/" aria-label="Facebook">
-              <FiFacebook />
-            </a>
-            <a href="https://x.com/" aria-label="X">
-              <span className="x-mark" aria-hidden="true">𝕏</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div className="footer-bottom page-width">
-        <span>© {new Date().getFullYear()} SportNest</span>
-        <span>Made for the love of the game.</span>
-      </div>
-    </footer>
-  )
-}
-
 function HomePage() {
   return (
-    <>
-      <Header />
       <main id="home">
         <section className="hero-section page-width">
           <motion.div
@@ -270,13 +186,68 @@ function HomePage() {
           </div>
         </section>
       </main>
-      <Footer />
-    </>
+  )
+}
+
+function RoutePlaceholder({ title, description }) {
+  return (
+    <main className="route-placeholder page-width">
+      <div className="route-placeholder-card">
+        <span className="eyebrow">SPORTNEST</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <Link className="button button-primary" to="/">
+          Back to home <FiArrowRight aria-hidden="true" />
+        </Link>
+      </div>
+    </main>
   )
 }
 
 function App() {
-  return <HomePage />
+  return (
+    <Routes>
+      <Route element={<SharedLayout />}>
+        <Route index element={<HomePage />} />
+        <Route
+          path="facilities"
+          element={(
+            <RoutePlaceholder
+              title="All Facilities"
+              description="Explore SportNest facilities here. This page is coming soon."
+            />
+          )}
+        />
+        <Route
+          path="login"
+          element={(
+            <RoutePlaceholder
+              title="Welcome back"
+              description="The SportNest sign-in page is coming soon."
+            />
+          )}
+        />
+        <Route
+          path="register"
+          element={(
+            <RoutePlaceholder
+              title="Join SportNest"
+              description="Create your SportNest account here. Registration is coming soon."
+            />
+          )}
+        />
+        <Route
+          path="*"
+          element={(
+            <RoutePlaceholder
+              title="Page not found"
+              description="That page isn't available yet. Head back home to explore SportNest."
+            />
+          )}
+        />
+      </Route>
+    </Routes>
+  )
 }
 
 export default App

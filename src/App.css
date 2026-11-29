@@ -64,6 +64,10 @@
   color: #3e7045;
 }
 
+.main-nav > a.active:not(.nav-cta) {
+  color: #315d3b;
+}
+
 .main-nav .nav-cta {
   min-height: 43px;
   display: inline-flex;
@@ -709,6 +713,38 @@
   border-top: 1px solid rgb(255 255 255 / 12%);
   color: #99ad9b;
   font-size: 9px;
+}
+
+.route-placeholder {
+  min-height: min(64vh, 590px);
+  display: grid;
+  place-items: center;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.route-placeholder-card {
+  width: min(100%, 560px);
+  padding: clamp(28px, 6vw, 58px);
+  border: 1px solid #e8ede4;
+  border-radius: 18px;
+  background: #f3f5ef;
+  text-align: center;
+}
+
+.route-placeholder-card h1 {
+  margin: 14px 0 0;
+  color: #1d2c22;
+  font-size: clamp(36px, 6vw, 54px);
+  letter-spacing: -2.7px;
+  line-height: 1.05;
+}
+
+.route-placeholder-card p {
+  margin: 16px 0 24px;
+  color: #68736b;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 @media (max-width: 900px) {
